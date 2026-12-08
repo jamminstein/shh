@@ -184,12 +184,6 @@ h2 {
 }
 .say p + p { margin-top: 0.9em; }
 
-.shot {
-  width: min(100% - 2 * var(--gutter), 58rem);
-  margin: clamp(3rem, 8vw, 5.5rem) auto 0;
-}
-.shot img { width: 100%; border-radius: clamp(1.25rem, 4vw, 2.75rem); }
-
 /* the machine itself, afloat in the sky: it rises as it breathes in (--lift, 0 to 1: shh.js) */
 .float {
   position: relative;
@@ -231,6 +225,47 @@ h2 {
 .tones .what { font-size: 1rem; color: var(--slate); line-height: 1.35; }
 .tones label:has(input:checked) { background: var(--cloud); }
 .tones label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* the doctor's video: a door to it until it is asked for (shh.js then puts the player in its place) */
+.video {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  aspect-ratio: 16 / 9;
+  margin: 1.6rem 0;
+  padding: 1rem;
+  border-radius: 1.4rem;
+  background: var(--ink);
+  color: var(--cloud);
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+}
+.video .play {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 0.7rem;
+  border-radius: 50%;
+  background: var(--cloud);
+  /* the triangle, a little right of the middle, where a triangle looks centred */
+  position: relative;
+}
+.video .play::after {
+  content: "";
+  position: absolute;
+  left: 54%;
+  top: 50%;
+  translate: -50% -50%;
+  border-style: solid;
+  border-width: 0.85rem 0 0.85rem 1.4rem;
+  border-color: transparent transparent transparent var(--ink);
+}
+.video .title { font-size: 1.25rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.video .from { color: var(--far); font-size: 1rem; line-height: 1.35; text-wrap: balance; }
+.video:focus-visible { border-radius: 1.4rem; }
+.video.playing { display: block; padding: 0; }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* the xylophone: the bars get shorter as they get higher, as bars do */
 .xylo {
@@ -278,17 +313,6 @@ h2 {
 .night .say:first-child { padding-top: 0; }
 .dusk h2, .night h2 { color: #f4f8fc; }
 
-.numbers > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid rgb(220 230 242 / 0.16);
-}
-.numbers dt { color: var(--far); white-space: nowrap; }
-.numbers dd { text-align: right; font-weight: 600; text-wrap: balance; }
-
 .asked dt { margin-top: 1.5em; font-weight: 700; color: #f4f8fc; }
 .asked dt:first-child { margin-top: 0; }
 .asked dd { margin-top: 0.15em; }
@@ -330,8 +354,11 @@ h2 {
 
 @media (max-width: 30rem) {
   .tones { grid-template-columns: 1fr; }
-  .numbers { font-size: 1rem; }
-  .numbers > div { gap: 1rem; }
+  .video { gap: 0.2rem; padding: 0.75rem; }
+  .video .play { width: 3.25rem; height: 3.25rem; margin-bottom: 0.45rem; }
+  .video .play::after { border-width: 0.6rem 0 0.6rem 1rem; }
+  .video .title { font-size: 1.0625rem; }
+  .video .from { font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

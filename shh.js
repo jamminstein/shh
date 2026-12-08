@@ -142,6 +142,26 @@
     else turnOn();
   }));
 
+  /* ---- the doctor's video: nothing of YouTube's is fetched until it is asked for, and the machine hushes for it.
+     Without this script the door is a plain link to the video ---- */
+
+  const video = document.querySelector('.video');
+  video.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;       // (to a new tab, as asked)
+    e.preventDefault();
+    turnOff();
+    const box = document.createElement('div'), player = document.createElement('iframe');
+    box.className = 'video playing';
+    player.src = 'https://www.youtube-nocookie.com/embed/' + video.dataset.video + '?autoplay=1&rel=0&playsinline=1';
+    player.title = video.dataset.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';        // (YouTube plays nowhere that does not say where it is)
+    box.appendChild(player);
+    video.replaceWith(box);
+    player.focus();
+  });
+
   /* ---- bells and bars ---- */
 
   function note(kind, i, pan) {
