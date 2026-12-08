@@ -13,6 +13,7 @@
   const bars = all('.bar');
   const xylo = document.querySelector('.xylo');
   const tones = all('input[name="tone"]');
+  const afloat = document.querySelector('.float');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const SWING = [3.9, 2.9, 3.6, 2.5, 4.3];      // degrees: 3 of the screen's pixels at the end of each string
 
@@ -223,6 +224,7 @@
 
   const began = performance.now();
   const turns = [];
+  let lift = 0.5;              // how high the machine floats, 0 to 1
   function frame(ms) {
     if (about) {
       const t = (ms - began) / 1000;
@@ -233,9 +235,15 @@
         if (turns[k] !== undefined && turn !== turns[k] && on && Math.random() < about.chance) ring(k);
         turns[k] = turn;
       });
-      if (on && breath0 !== null && !still.matches) {      // the long shh breathes with the noise
-        const b = 0.5 + 0.5 * Math.cos(2 * Math.PI * (ctx.currentTime - breath0 - about.loop.breath_peak) / about.loop.length);
-        shh.style.setProperty('--breath', (0.5 + 0.5 * b).toFixed(3));
+      const breathing = on && breath0 !== null;
+      // the breath, 0 to 1: the noise's own while it is on, and one just as slow while it is not
+      const b = 0.5 + 0.5 * (breathing
+        ? Math.cos(2 * Math.PI * (ctx.currentTime - breath0 - about.loop.breath_peak) / about.loop.length)
+        : -Math.cos(2 * Math.PI * t / about.loop.length));
+      if (!still.matches) {
+        if (breathing) shh.style.setProperty('--breath', (0.5 + 0.5 * b).toFixed(3));      // the long shh breathes with the noise
+        lift += (b - lift) * 0.05;                         // (eased: turning it on does not make the machine jump)
+        afloat.style.setProperty('--lift', lift.toFixed(3));                               // and the machine rises with it
       }
     }
     requestAnimationFrame(frame);

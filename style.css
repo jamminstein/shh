@@ -186,6 +186,30 @@ h2 {
 }
 .shot img { width: 100%; border-radius: clamp(1.25rem, 4vw, 2.75rem); }
 
+/* the machine itself, afloat in the sky: it rises as it breathes in (--lift, 0 to 1: shh.js) */
+.float {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), 60rem);
+  margin: clamp(3rem, 8vw, 5.5rem) auto 0;
+  padding-bottom: 7%;
+}
+.float img {
+  width: 100%;
+  transform: translateY(calc((0.5 - var(--lift, 0.5)) * 3.6%)) rotate(calc((var(--lift, 0.5) - 0.5) * 0.9deg));
+}
+.float::after {          /* what it would leave on a floor, if the sky had one: smaller and paler as it rises */
+  content: "";
+  position: absolute;
+  left: 17%;
+  right: 13%;
+  bottom: 0;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(38 58 84 / 0.3), rgb(38 58 84 / 0.12) 55%, rgb(38 58 84 / 0));
+  transform: scale(calc(1.05 - var(--lift, 0.5) * 0.14));
+  opacity: calc(1.1 - var(--lift, 0.5) * 0.4);
+}
+
 /* the four tones: a choice of one */
 .tones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 1.6rem; }
 .tones label {
