@@ -54,10 +54,14 @@ button { font: inherit; color: inherit; }
 }
 
 .brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   padding: 1.1rem var(--gutter) 0;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
+.brand a { color: inherit; font-weight: 500; letter-spacing: 0; text-underline-offset: 0.2em; }
 
 .mobile {
   container-type: inline-size;
@@ -288,6 +292,21 @@ h2 {
 .asked dt { margin-top: 1.5em; font-weight: 700; color: #f4f8fc; }
 .asked dt:first-child { margin-top: 0; }
 .asked dd { margin-top: 0.15em; }
+
+/* the download: the one thing on the page that can be taken away */
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 1.6rem 0; }
+.get span { color: var(--far); font-size: 1rem; }
+.download {
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  background: var(--cloud);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.fine { color: var(--far); font-size: 1rem; }
+.fine a { color: var(--moonlight); text-underline-offset: 0.2em; }
+#firmware { scroll-margin-top: 1rem; }
 
 .foot { background: var(--night); color: var(--moonlight); padding: clamp(5rem, 14vw, 10rem) var(--edge) 3rem; }
 .last { font-weight: 300; font-size: clamp(3.5rem, 12vw, 8rem); line-height: 1; color: var(--cloud); opacity: 0.9; }
